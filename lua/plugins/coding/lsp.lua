@@ -136,6 +136,54 @@ local none_ls = {
 	dependencies = { "jay-babu/mason-null-ls.nvim", "mason-org/mason.nvim" },
 	config = function()
 		local null_ls = require("null-ls")
+		local helpers = require("null-ls.helpers")
+		local methods = require("null-ls.methods")
+
+		-- tflint is not a none-ls builtin (it never was), so register it as a
+		-- custom diagnostics source that shells out to the tflint binary.
+		local tflint = {
+			name = "tflint",
+			method = methods.internal.DIAGNOSTICS,
+			filetypes = { "terraform" },
+			generator = helpers.generator_factory({
+				command = "tflint",
+				args = { "--format=json", "--chdir=$DIRNAME" },
+				to_stdin = false,
+				from_stderr = false,
+				format = "json",
+				-- 0 = clean, 2 = issues found; anything else is a real failure
+				check_exit_code = function(code)
+					return code == 0 or code == 2
+				end,
+				on_output = function(params)
+					local severities = {
+						error = 1,
+						warning = 2,
+						notice = 3,
+						info = 3,
+					}
+					local diagnostics = {}
+					local issues = (params.output or {}).issues or {}
+					for _, issue in ipairs(issues) do
+						local rule = issue.rule or {}
+						local range = issue.range or {}
+						local start = range.start or {}
+						local finish = range["end"] or {}
+						table.insert(diagnostics, {
+							row = start.line,
+							col = start.column,
+							end_row = finish.line,
+							end_col = finish.column,
+							source = "tflint",
+							message = issue.message,
+							code = rule.name,
+							severity = severities[(rule.severity or ""):lower()] or 2,
+						})
+					end
+					return diagnostics
+				end,
+			}),
+		}
 
 		null_ls.setup({
 			sources = {
@@ -151,7 +199,7 @@ local none_ls = {
 
 				-- Terraform
 				null_ls.builtins.formatting.terraform_fmt,
-				null_ls.builtins.diagnostics.tflint,
+				tflint,
 			},
 		})
 
@@ -182,13 +230,15 @@ local mason_none_ls = {
 	dependencies = { "mason-org/mason.nvim", "nvimtools/none-ls.nvim" },
 	config = function()
 		require("mason-null-ls").setup({
+			-- Only real null-ls source names belong here. tflint is a custom
+			-- source (see none_ls above); install its binary with
+			-- :MasonInstall tflint.
 			ensure_installed = {
 				"stylua", -- Lua
 				"gofumpt", -- Go
 				"yamlfmt", -- YAML
 				"yamllint", -- YAML
 				"terraform_fmt", -- Terraform
-				"tflint", -- Terraform
 			},
 			automatic_installation = true,
 		})
