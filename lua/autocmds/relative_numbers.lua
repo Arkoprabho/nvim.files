@@ -4,9 +4,8 @@ vim.api.nvim_create_autocmd({ "BufEnter" }, {
 	group = augroup,
 	pattern = "*",
 	callback = function(event)
-		local ft = vim.api.nvim_buf_get_option(event.buf, "filetype")
-		if ft == "opencode_output" then
-			vim.api.nvim_buf_set_option(event.buf, "relativenumber", true)
+		if vim.bo[event.buf].filetype == "opencode_output" then
+			vim.wo.relativenumber = true
 		end
 	end,
 })
@@ -15,9 +14,8 @@ vim.api.nvim_create_autocmd({ "BufLeave" }, {
 	group = augroup,
 	pattern = "*",
 	callback = function(event)
-		local ft = vim.api.nvim_buf_get_option(event.buf, "filetype")
-		if ft == "opencode_output" then
-			vim.api.nvim_buf_set_option(event.buf, "relativenumber", false)
+		if vim.bo[event.buf].filetype == "opencode_output" then
+			vim.wo.relativenumber = false
 		end
 	end,
 })
