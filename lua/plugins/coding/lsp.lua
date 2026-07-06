@@ -1,13 +1,13 @@
 local mason = {
-	"williamboman/mason.nvim",
+	"mason-org/mason.nvim",
 	build = ":MasonUpdate",
 	config = true,
 }
 
 local mason_lsp_config = {
-	"williamboman/mason-lspconfig.nvim",
+	"mason-org/mason-lspconfig.nvim",
 	dependencies = {
-		{ "williamboman/mason.nvim" },
+		{ "mason-org/mason.nvim" },
 		{ "neovim/nvim-lspconfig" },
 	},
 	config = function()
@@ -122,7 +122,7 @@ local cmp = {
 }
 local none_ls = {
 	"nvimtools/none-ls.nvim",
-	dependencies = { "jay-babu/mason-null-ls.nvim", "williamboman/mason.nvim" },
+	dependencies = { "jay-babu/mason-null-ls.nvim", "mason-org/mason.nvim" },
 	config = function()
 		local null_ls = require("null-ls")
 
@@ -168,7 +168,7 @@ local none_ls = {
 }
 local mason_none_ls = {
 	"jay-babu/mason-null-ls.nvim",
-	dependencies = { "williamboman/mason.nvim", "nvimtools/none-ls.nvim" },
+	dependencies = { "mason-org/mason.nvim", "nvimtools/none-ls.nvim" },
 	config = function()
 		require("mason-null-ls").setup({
 			ensure_installed = {
