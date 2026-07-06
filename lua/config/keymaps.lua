@@ -1,4 +1,3 @@
-vim.g.mapleader = " "
 local map = vim.keymap.set
 -- Navigating between splits
 map("n", "<C-h>", "<C-w>h", { desc = "Move to left split" })

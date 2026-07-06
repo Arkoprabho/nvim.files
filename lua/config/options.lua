@@ -1,6 +1,10 @@
 local set = vim.opt
 local globals = vim.g
 
+-- Leaders must be set before plugins and keymaps load
+globals.mapleader = " "
+globals.maplocalleader = "\\"
+
 set.cmdheight = 1
 set.autowrite = true
 set.autowriteall = true
