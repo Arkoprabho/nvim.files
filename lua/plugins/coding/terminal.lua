@@ -1,7 +1,18 @@
 local toggleterm = {
 	"akinsho/toggleterm.nvim",
 	keys = {
-		{ "<C-\\>", "<cmd>ToggleTerm direction=float<cr>", desc = "Toggle floating terminal" },
+		{
+			"<C-\\>",
+			function()
+				-- Open at the current file's directory without touching nvim's global cwd
+				local dir = vim.fn.expand("%:p:h")
+				if dir == "" or vim.fn.isdirectory(dir) == 0 then
+					dir = vim.uv.cwd()
+				end
+				vim.cmd(("ToggleTerm direction=float dir=%s"):format(vim.fn.fnameescape(dir)))
+			end,
+			desc = "Toggle floating terminal",
+		},
 	},
 	opts = {
 		size = 20,
@@ -11,14 +22,6 @@ local toggleterm = {
 		float_opts = {
 			border = "curved",
 		},
-		on_create = function(term)
-			local buf_dir = vim.fn.expand("%:p:h")
-			if buf_dir ~= "" and vim.fn.isdirectory(buf_dir) == 1 then
-				vim.fn.chdir(buf_dir)
-			else
-				vim.fn.chdir(vim.loop.cwd()) -- fallback to global cwd
-			end
-		end,
 	},
 }
 
