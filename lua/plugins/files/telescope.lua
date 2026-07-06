@@ -27,7 +27,7 @@ local telescope = {
 				"--smart-case",
 				"--hidden",
 			},
-			prompt_prefix = icons.ChevronRight,
+			prompt_prefix = icons.ui.ChevronRight .. " ",
 			selection_caret = " ",
 			layout_config = {
 				horizontal = {
@@ -54,7 +54,7 @@ local telescope = {
 			},
 		},
 		extensions = {
-			["ui-slect"] = {
+			["ui-select"] = {
 				require("telescope.themes").get_dropdown({
 					winblend = 10,
 					previewer = false,
