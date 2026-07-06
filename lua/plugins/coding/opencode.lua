@@ -1,6 +1,5 @@
 local opencode = {
 	"sudo-tee/opencode.nvim",
-	commit = "2dba73d61d2c0f00f67eba51ba4110d94dd97e75",
 	keys = {
 		{ "<leader>.", "<cmd>Opencode<cr>", desc = "OpenCode" },
 	},
@@ -98,7 +97,6 @@ local opencode = {
 		"nvim-lua/plenary.nvim",
 		{
 			"MeanderingProgrammer/render-markdown.nvim",
-			version = "v8.11.0",
 			opts = {
 				anti_conceal = { enabled = false },
 				file_types = { "markdown", "opencode_output" },

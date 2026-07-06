@@ -1,7 +1,6 @@
 local icons = require("globals.icons")
 local nvim_devicons = {
 	"nvim-tree/nvim-web-devicons",
-	commit = "c2599a81ecabaae07c49ff9b45dcd032a8d90f1a",
 }
 
 local kanagawa = {
@@ -40,7 +39,6 @@ local kanagawa = {
 
 local bufferline = {
 	"akinsho/bufferline.nvim",
-	version = "v4.9.1",
 	dependencies = "nvim-tree/nvim-web-devicons",
 	event = "VeryLazy",
 	keys = {
@@ -83,14 +81,11 @@ local windows = {
 	dependencies = {
 		{
 			"anuvyklack/animation.nvim",
-			commit = "fb77091ab72ec9971aee0562e7081182527aaa6a",
 		},
 		{
 			"anuvyklack/middleclass",
-			commit = "9fab4d5bca67262614960960ca35c4740eb2be2c",
 		},
 	},
-	commit = "c7492552b23d0ab30325e90b56066ec51242adc8",
 	keys = {
 		{ "<C-w>z", "<Cmd>WindowsMaximize<CR>", desc = "Expand the current split" },
 	},
@@ -104,7 +99,6 @@ local windows = {
 
 local snacks = {
 	"folke/snacks.nvim",
-	commit = "a4e46becca45eb65c73a388634b1ce8aad629ae0",
 	priority = 1000,
 	lazy = false,
 	opts = {

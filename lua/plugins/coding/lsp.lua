@@ -1,16 +1,13 @@
 local mason = {
 	"williamboman/mason.nvim",
-	commit = "7dc4facca9702f95353d5a1f87daf23d78e31c2a",
 	build = ":MasonUpdate",
 	config = true,
 }
 
 local mason_lsp_config = {
 	"williamboman/mason-lspconfig.nvim",
-	version = "v2.1.0",
 	dependencies = {
 		{ "williamboman/mason.nvim" },
-		-- pinned in the nvim_lspconfig spec below; no version constraint here
 		{ "neovim/nvim-lspconfig" },
 	},
 	config = function()
@@ -27,7 +24,6 @@ local mason_lsp_config = {
 
 local nvim_lspconfig = {
 	"neovim/nvim-lspconfig",
-	commit = "3db16ceeea947517f0dc1404c24dcb5ab0c91d26",
 	config = function()
 		-- Per-server settings; servers are enabled by mason-lspconfig
 		vim.lsp.config("lua_ls", {
@@ -60,15 +56,12 @@ local nvim_lspconfig = {
 
 local cmp = {
 	"hrsh7th/nvim-cmp",
-	commit = "b5311ab3ed9c846b585c0c15b7559be131ec4be9",
 	dependencies = {
 		{
 			"hrsh7th/cmp-nvim-lsp",
-			commit = "bd5a7d6db125d4654b50eeae9f5217f24bb22fd3",
 		},
 		{
 			"saadparwaiz1/cmp_luasnip",
-			commit = "98d9cb5c2c38532bd9bdb481067b20fea8f32e90",
 		},
 
 		"hrsh7th/cmp-buffer",
@@ -129,7 +122,6 @@ local cmp = {
 }
 local none_ls = {
 	"nvimtools/none-ls.nvim",
-	commit = "5fcb73913a9290f78097e34420fe0e6130c5c33c",
 	dependencies = { "jay-babu/mason-null-ls.nvim", "williamboman/mason.nvim" },
 	config = function()
 		local null_ls = require("null-ls")
@@ -194,7 +186,6 @@ local mason_none_ls = {
 local trouble = {
 	"folke/trouble.nvim",
 	dependencies = { "nvim-tree/nvim-web-devicons" },
-	commit = "85bedb7eb7fa331a2ccbecb9202d8abba64d37b3",
 	cmd = "Trouble",
 	opts = {},
 	keys = {
@@ -207,7 +198,6 @@ local trouble = {
 local lsp_signature = {
 	"ray-x/lsp_signature.nvim",
 	event = "LspAttach",
-	commit = "0efb088dce050d38a3608ee69f80f2a62cf9849c",
 	opts = {
 		bind = true,
 		handler_opts = {
@@ -223,7 +213,6 @@ local lsp_signature = {
 }
 local lspsaga = {
 	"nvimdev/lspsaga.nvim",
-	commit = "8efe00d6aed9db6449969f889170f1a7e43101a1",
 	event = "LspAttach",
 	config = function()
 		require("lspsaga").setup({

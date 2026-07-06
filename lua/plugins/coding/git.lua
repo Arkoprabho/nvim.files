@@ -1,6 +1,5 @@
 local fugitive = {
 	"tpope/vim-fugitive",
-	commit = "61b51c09b7c9ce04e821f6cf76ea4f6f903e3cf4",
 	cmd = { "Git" },
 	keys = {
 		{ "<leader>gc", "<CMD>Git commit<CR>", desc = "Git commit" },
@@ -11,7 +10,6 @@ local fugitive = {
 
 local gitsigns = {
 	"lewis6991/gitsigns.nvim",
-	version = "v1.0.2",
 	event = { "BufReadPre", "BufNewFile" },
 	opts = {
 		signs = {

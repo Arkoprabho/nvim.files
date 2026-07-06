@@ -1,7 +1,6 @@
 local icons = require("globals.icons")
 local telescope = {
 	"nvim-telescope/telescope.nvim",
-	commit = "b4da76be54691e854d3e0e02c36b0245f945c2c7",
 	cmd = "Telescope", -- Lazy load when using :Telescope
 	keys = {
 		{ "<leader>tgf", "<cmd>Telescope git_files<cr>", desc = "Find checked in files" },
@@ -75,7 +74,6 @@ local telescope = {
 
 local telescope_ui_picker = {
 	"nvim-telescope/telescope-ui-select.nvim",
-	commit = "6e51d7da30bd139a6950adf2a47fda6df9fa06d2",
 }
 
 return {

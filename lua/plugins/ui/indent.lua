@@ -1,7 +1,6 @@
 local icons = require("globals.icons")
 local indentscope = {
 	"echasnovski/mini.indentscope",
-	version = "*",
 	opts = {
 		draw = {
 			delay = 100,

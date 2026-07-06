@@ -1,11 +1,9 @@
 local snippets = {
 	"L3MON4D3/LuaSnip",
-	version = "v2.4.0",
 	build = "make install_jsregexp", -- optional: for advanced regex snippets
 	dependencies = {
 		{
 			"rafamadriz/friendly-snippets",
-			commit = "572f5660cf05f8cd8834e096d7b4c921ba18e175",
 		},
 	},
 	config = function()

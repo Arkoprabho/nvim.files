@@ -1,7 +1,6 @@
 local pairs = {
 	{
 		"echasnovski/mini.pairs",
-		version = "*",
 		event = "InsertEnter",
 		config = function()
 			require("mini.pairs").setup({
@@ -28,7 +27,6 @@ local pairs = {
 
 local comment = {
 	"echasnovski/mini.comment",
-	version = "*",
 	event = "VeryLazy",
 	config = function()
 		require("mini.comment").setup({
@@ -43,7 +41,6 @@ local comment = {
 
 local jump = {
 	"echasnovski/mini.jump2d",
-	version = "*",
 	keys = {
 		{
 			",",

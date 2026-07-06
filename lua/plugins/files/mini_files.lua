@@ -1,6 +1,5 @@
 local mf = {
 	"echasnovski/mini.files",
-	tag = "v0.16.0",
 	lazy = true,
 	keys = {
 		{

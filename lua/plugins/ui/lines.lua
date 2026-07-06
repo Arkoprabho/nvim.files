@@ -1,6 +1,5 @@
 local lines = {
 	"nvim-lualine/lualine.nvim",
-	commit = "a94fc68960665e54408fe37dcf573193c4ce82c9",
 	dependencies = {
 		"nvim-tree/nvim-web-devicons",
 		"rebelot/kanagawa.nvim",

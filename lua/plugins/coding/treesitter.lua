@@ -38,7 +38,6 @@ local treesitter = {
 
 local treesitter_context = {
 	"nvim-treesitter/nvim-treesitter-context",
-	commit = "dca8726fea2c14e1ce6adbaa76a04816fbfaff61",
 	event = { "BufReadPost", "BufNewFile" },
 	dependencies = {
 		"nvim-treesitter/nvim-treesitter",

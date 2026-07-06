@@ -1,6 +1,5 @@
 local surround = {
 	"echasnovski/mini.surround",
-	commit = "b12fcfefd6b9b7c9e9a773bc0e3e07ae20c03351",
 	keys = {
 		{ "yd", desc = "Delete surrounding" },
 		{ "yr", desc = "Replace surrounding" },
