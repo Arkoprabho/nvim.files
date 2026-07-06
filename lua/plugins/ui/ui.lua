@@ -1,6 +1,15 @@
 local icons = require("globals.icons")
 local nvim_devicons = {
 	"nvim-tree/nvim-web-devicons",
+	config = function()
+		require("nvim-web-devicons").setup({})
+		-- Override YAML icon (U+E8EB doesn't exist in Nerd Fonts v3)
+		-- Use md-code_braces (U+F0169) instead
+		require("nvim-web-devicons").set_icon({
+			yaml = { icon = "󰅩", color = "#D70000", cterm_color = "160", name = "Yaml" },
+			yml = { icon = "󰅩", color = "#D70000", cterm_color = "160", name = "Yml" },
+		})
+	end,
 }
 
 local kanagawa = {
