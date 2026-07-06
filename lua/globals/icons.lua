@@ -52,7 +52,7 @@ if vim.fn.has("mac") == 1 or vim.g.use_nerd_icons then
 			Array = "",
 			Number = "",
 			String = "",
-			Boolean = "蘒",
+			Boolean = "",
 			Object = "",
 		},
 		documents = {
@@ -108,7 +108,7 @@ if vim.fn.has("mac") == 1 or vim.g.use_nerd_icons then
 			Table = "",
 			Calendar = "",
 			CloudDownload = "",
-			Pin = "車",
+			Pin = "",
 		},
 		diagnostics = {
 			Error = "",
@@ -119,11 +119,11 @@ if vim.fn.has("mac") == 1 or vim.g.use_nerd_icons then
 		},
 		misc = {
 			Mode = "",
-			Robot = "ﮧ",
+			Robot = "󰚩",
 			Squirrel = "",
 			Tag = "",
 			Watch = "",
-			Smiley = "ﲃ",
+			Smiley = "",
 			Package = "",
 			CircuitBoard = "",
 			SelectionCaret = "",
