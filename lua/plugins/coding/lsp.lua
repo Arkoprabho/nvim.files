@@ -39,6 +39,17 @@ local nvim_lspconfig = {
 			},
 		})
 
+		-- nvim-lspconfig's terraformls config calls vim.lsp.codelens.enable in
+		-- its on_attach, which only exists on Neovim 0.12+; guard it so attach
+		-- does not error on 0.11.
+		vim.lsp.config("terraformls", {
+			on_attach = function(_, bufnr)
+				if vim.lsp.codelens and vim.lsp.codelens.enable then
+					vim.lsp.codelens.enable(true, { bufnr = bufnr })
+				end
+			end,
+		})
+
 		vim.lsp.config("yamlls", {
 			settings = {
 				yaml = {
