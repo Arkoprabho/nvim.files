@@ -10,6 +10,11 @@ local function should_skip_sessions()
 	return vim.g.no_session_restore == 1
 end
 
+-- Only restore when started bare (`nvim`), never over explicitly opened files
+local function started_with_args()
+	return vim.fn.argc(-1) > 0
+end
+
 -- Save session
 local function save_session()
 	-- Close buffers with opencode_output and opencode filetypes before saving session
@@ -35,7 +40,7 @@ if vim.uv.fs_stat(session_path()) then
 	-- `nested = true` lets FileType/Syntax autocmds fire for restored buffers
 	vim.api.nvim_create_autocmd("VimEnter", {
 		callback = function()
-			if not should_skip_sessions() then
+			if not should_skip_sessions() and not started_with_args() then
 				vim.cmd(string.format("source %s", vim.fn.fnameescape(session_path())))
 			end
 		end,

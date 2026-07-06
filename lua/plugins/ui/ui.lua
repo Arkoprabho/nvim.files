@@ -104,8 +104,10 @@ local snacks = {
 	lazy = false,
 	opts = {
 		bigfile = { enabled = true },
-		dashboard = { enabled = true },
-		explorer = { enabled = true },
+		-- dashboard conflicts with the mksession auto-restore in autocmds/session.lua
+		dashboard = { enabled = false },
+		-- mini.files is the explorer (see plugins/files/mini_files.lua)
+		explorer = { enabled = false },
 		indent = { enabled = false },
 		input = { enabled = true },
 		picker = { enabled = true },
