@@ -162,17 +162,6 @@ local lines = {
 				color = "SLProgress",
 				cond = nil,
 			},
-			opencode = {
-				function()
-					-- Only show once opencode has actually been loaded (require would
-					-- trigger lazy.nvim's autoload and defeat the lazy `keys` spec)
-					local oc = package.loaded["opencode"]
-					if oc and type(oc.statusline) == "function" then
-						return oc.statusline() or ""
-					end
-					return ""
-				end,
-			},
 		}
 
 		require("lualine").setup({
@@ -199,7 +188,7 @@ local lines = {
 					lualine_components.filetype,
 				},
 				lualine_y = { lualine_components.progress },
-				lualine_z = { lualine_components.location, lualine_components.opencode },
+				lualine_z = { lualine_components.location },
 			},
 			inactive_sections = {
 				lualine_a = {},
