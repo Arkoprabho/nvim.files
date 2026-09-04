@@ -9,11 +9,12 @@ local mason_lsp_config = {
 	dependencies = {
 		{ "mason-org/mason.nvim" },
 		{ "neovim/nvim-lspconfig" },
+		{ "saghen/blink.cmp" },
 	},
 	config = function()
-		-- Advertise nvim-cmp capabilities to every LSP server
+		-- Advertise blink.cmp capabilities to every LSP server
 		vim.lsp.config("*", {
-			capabilities = require("cmp_nvim_lsp").default_capabilities(),
+			capabilities = require("blink.cmp").get_lsp_capabilities(),
 		})
 
 		require("mason-lspconfig").setup({
@@ -65,71 +66,43 @@ local nvim_lspconfig = {
 	end,
 }
 
-local cmp = {
-	"hrsh7th/nvim-cmp",
+local blink = {
+	"saghen/blink.cmp",
+	-- Pin to a release so the prebuilt fuzzy-matcher binary can be downloaded
+	version = "1.*",
+	event = "InsertEnter",
 	dependencies = {
-		{
-			"hrsh7th/cmp-nvim-lsp",
-		},
-		{
-			"saadparwaiz1/cmp_luasnip",
-		},
-
-		"hrsh7th/cmp-buffer",
-		"hrsh7th/cmp-path",
 		"L3MON4D3/LuaSnip",
 		"rafamadriz/friendly-snippets",
 	},
-	config = function()
-		local cmp = require("cmp")
-		local luasnip = require("luasnip")
-		local has_words_before = function()
-			if vim.bo.buftype == "prompt" then
-				return false
-			end
-			local cursor = vim.api.nvim_win_get_cursor(0)
-			local line, col = cursor[1], cursor[2]
-			return col ~= 0 and vim.api.nvim_buf_get_text(0, line - 1, 0, line - 1, col, {})[1]:match("^%s*$") == nil
-		end
-		require("luasnip.loaders.from_vscode").lazy_load()
-
-		cmp.setup({
-			snippet = {
-				expand = function(args)
-					luasnip.lsp_expand(args.body)
-				end,
-			},
-			mapping = cmp.mapping.preset.insert({
-				["<Tab>"] = cmp.mapping(function(fallback)
-					if cmp.visible() and has_words_before() then
-						cmp.select_next_item()
-					elseif luasnip.expand_or_jumpable() then
-						luasnip.expand_or_jump()
-					else
-						fallback()
-					end
-				end, { "i", "s" }),
-
-				["<S-Tab>"] = cmp.mapping(function(fallback)
-					if cmp.visible() then
-						cmp.select_prev_item()
-					elseif luasnip.jumpable(-1) then
-						luasnip.jump(-1)
-					else
-						fallback()
-					end
-				end, { "i", "s" }),
-
-				["<CR>"] = cmp.mapping.confirm({ select = false }),
-			}),
-			sources = cmp.config.sources({
-				{ name = "nvim_lsp", group_index = 1 },
-				{ name = "luasnip", group_index = 2 },
-				{ name = "buffer", group_index = 3 },
-				{ name = "path", group_index = 10 },
-			}),
-		})
-	end,
+	---@module "blink.cmp"
+	---@type blink.cmp.Config
+	opts = {
+		keymap = {
+			preset = "none",
+			["<Tab>"] = { "select_next", "snippet_forward", "fallback" },
+			["<S-Tab>"] = { "select_prev", "snippet_backward", "fallback" },
+			["<CR>"] = { "accept", "fallback" },
+			["<C-Space>"] = { "show", "show_documentation", "hide_documentation" },
+			["<C-e>"] = { "hide", "fallback" },
+			["<C-b>"] = { "scroll_documentation_up", "fallback" },
+			["<C-f>"] = { "scroll_documentation_down", "fallback" },
+		},
+		snippets = { preset = "luasnip" },
+		sources = {
+			default = { "lsp", "snippets", "buffer", "path" },
+		},
+		completion = {
+			-- Match nvim-cmp's `confirm({ select = false })`: <CR> only accepts an
+			-- item the user has explicitly selected.
+			list = { selection = { preselect = false, auto_insert = false } },
+			documentation = { auto_show = true, auto_show_delay_ms = 200 },
+		},
+		-- lsp_signature.nvim already provides signature help; avoid two popups
+		signature = { enabled = false },
+		fuzzy = { implementation = "prefer_rust_with_warning" },
+	},
+	opts_extend = { "sources.default" },
 }
 local none_ls = {
 	"nvimtools/none-ls.nvim",
@@ -331,8 +304,8 @@ return {
 	mason,
 	-- Mason LSPConfig (LSP server management)
 	mason_lsp_config,
-	-- Nvim CMP + Snippets
-	cmp,
+	-- blink.cmp completion + snippets
+	blink,
 	-- null-ls for Formatters/Linters
 	none_ls,
 	-- Mason integration for null-ls

@@ -17,19 +17,8 @@ local snippets = {
 			paths = vim.fn.stdpath("config") .. "/lua/snippets",
 		})
 
-		-- Keymaps
-		vim.keymap.set({ "i", "s" }, "<C-k>", function()
-			if luasnip.expand_or_jumpable() then
-				luasnip.expand_or_jump()
-			end
-		end, { desc = "LuaSnip expand or jump" })
-
-		vim.keymap.set({ "i", "s" }, "<C-j>", function()
-			if luasnip.jumpable(-1) then
-				luasnip.jump(-1)
-			end
-		end, { desc = "LuaSnip jump backwards" })
-
+		-- Snippet expand/jump is handled by blink.cmp's <Tab>/<S-Tab> keymaps
+		-- (snippet_forward / snippet_backward); only choice cycling lives here.
 		vim.keymap.set("i", "<C-l>", function()
 			if luasnip.choice_active() then
 				luasnip.change_choice(1)
