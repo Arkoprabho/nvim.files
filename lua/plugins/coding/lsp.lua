@@ -97,6 +97,7 @@ local blink = {
 			-- item the user has explicitly selected.
 			list = { selection = { preselect = false, auto_insert = false } },
 			documentation = { auto_show = true, auto_show_delay_ms = 200 },
+			ghost_text = { enabled = true },
 		},
 		-- lsp_signature.nvim already provides signature help; avoid two popups
 		signature = { enabled = false },
