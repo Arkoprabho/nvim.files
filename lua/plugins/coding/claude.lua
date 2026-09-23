@@ -52,8 +52,7 @@ local claude = {
 			---@module "snacks"
 			---@type snacks.win.Config|{}
 			snacks_win_opts = {
-				position = "bottom",
-				height = 0.4,
+				position = "right",
 				keys = {
 					claude_hide = {
 						toggle_key,
