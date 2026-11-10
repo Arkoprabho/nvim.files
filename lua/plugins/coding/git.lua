@@ -70,7 +70,33 @@ local gitsigns = {
 	},
 }
 
+local diffbandit = {
+	"CoreyKaylor/diffbandit.nvim",
+	cmd = {
+		"DiffBandit",
+		"DiffBanditBuffers",
+		"DiffBanditFolderDiff",
+		"DiffBanditGit",
+		"DiffBanditGitCurrent",
+		"DiffBanditCommitPanel",
+		"DiffBanditGitMenu",
+		"DiffBanditGitLog",
+		"DiffBanditGitCommit",
+		"DiffBanditGitCompare",
+		"DiffBanditGitCheckout",
+		"DiffBanditMerge",
+	},
+	keys = {
+		{ "<leader>gv", "<CMD>DiffBanditGit<CR>", desc = "DiffBandit: Git changes" },
+		{ "<leader>gF", "<CMD>DiffBanditGitCurrent<CR>", desc = "DiffBandit: current file" },
+		{ "<leader>gL", "<CMD>DiffBanditGitLog<CR>", desc = "DiffBandit: Git log" },
+		{ "<leader>gm", "<CMD>DiffBanditGitMenu<CR>", desc = "DiffBandit: Git menu" },
+	},
+	opts = {},
+}
+
 return {
 	fugitive,
 	gitsigns,
+	diffbandit,
 }
