@@ -1,38 +1,36 @@
+local parsers = {
+	"lua",
+	"go",
+	"kotlin",
+	"terraform",
+	"hcl",
+	"yaml",
+	"bash",
+	"dockerfile",
+	"json",
+	"make",
+	"markdown",
+	"markdown_inline",
+}
+
+-- `main` branch: the `master` branch is archived and breaks on Nvim 0.12.
+-- Needs the `tree-sitter` CLI to compile parsers (brew install tree-sitter-cli).
 local treesitter = {
 	"nvim-treesitter/nvim-treesitter",
+	branch = "main",
+	lazy = false,
 	build = ":TSUpdate",
-	event = { "BufReadPost", "BufNewFile" },
-	opts = {
-		ensure_installed = {
-			"lua",
-			"go",
-			"kotlin",
-			"terraform",
-			"hcl",
-			"yaml",
-			"bash",
-			"dockerfile",
-			"json",
-			"make",
-			"markdown",
-		},
-		highlight = {
-			enable = true,
-			additional_vim_regex_highlighting = false,
-		},
-		indent = { enable = true },
-		incremental_selection = {
-			enable = true,
-			keymaps = {
-				init_selection = "<CR>",
-				node_incremental = "<CR>",
-				scope_incremental = "<S-CR>",
-				node_decremental = "<BS>",
-			},
-		},
-	},
-	config = function(_, opts)
-		require("nvim-treesitter.configs").setup(opts)
+	config = function()
+		require("nvim-treesitter").install(parsers)
+
+		vim.api.nvim_create_autocmd("FileType", {
+			group = vim.api.nvim_create_augroup("treesitter_start", { clear = true }),
+			callback = function(args)
+				if pcall(vim.treesitter.start, args.buf) then
+					vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+				end
+			end,
+		})
 	end,
 }
 
