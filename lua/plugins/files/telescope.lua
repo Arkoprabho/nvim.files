@@ -36,7 +36,7 @@ local telescope = {
 			layout_strategy = "horizontal",
 			sorting_strategy = "ascending",
 			prompt_position = "top",
-			winblend = 5,
+			winblend = 0,
 			border = true,
 			preview = {
 				hide_on_startup = false, -- Always show preview
@@ -55,7 +55,7 @@ local telescope = {
 		extensions = {
 			["ui-select"] = {
 				require("telescope.themes").get_dropdown({
-					winblend = 10,
+					winblend = 0,
 					previewer = false,
 				}),
 			},

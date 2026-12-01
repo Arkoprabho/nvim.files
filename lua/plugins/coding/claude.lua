@@ -53,6 +53,10 @@ local claude = {
 			---@type snacks.win.Config|{}
 			snacks_win_opts = {
 				position = "right",
+				-- snacks maps Normal to SnacksNormal (-> NormalFloat, now opaque); use Normal for a transparent split
+				wo = {
+					winhighlight = "Normal:Normal,NormalNC:Normal,WinBar:SnacksWinBar,WinBarNC:SnacksWinBarNC",
+				},
 				keys = {
 					claude_hide = {
 						toggle_key,

@@ -33,9 +33,14 @@ local kanagawa = {
 				palette = {},
 				theme = { wave = {}, lotus = {}, dragon = {}, all = {} },
 			},
-			overrides = function()
+			overrides = function(colors)
+				local ui = colors.theme.ui
 				return {
 					Normal = { bg = "NONE" },
+					-- keep floating windows opaque
+					NormalFloat = { bg = ui.float.bg },
+					FloatBorder = { fg = ui.float.fg_border, bg = ui.float.bg_border },
+					FloatTitle = { fg = ui.special, bg = ui.float.bg_border, bold = true },
 				}
 			end,
 			theme = "dragon",
@@ -80,11 +85,24 @@ local bufferline = {
 			buffer_close_icon = icons.ui.Close,
 			diagnostics = "nvim_lsp",
 			modified_icon = icons.ui.Circle .. " ",
-			separator_style = "slant",
+			-- slope separators need a solid tab bg to render; use thin ones on a transparent bar
+			separator_style = "thick",
 		},
 	},
 	config = function(_, opts)
 		require("bufferline").setup(opts)
+		-- make every BufferLine* highlight transparent, keeping its fg
+		local function transparent()
+			for name in pairs(vim.api.nvim_get_hl(0, {})) do
+				if name:find("^BufferLine") then
+					local hl = vim.api.nvim_get_hl(0, { name = name, link = false })
+					hl.bg = "NONE"
+					vim.api.nvim_set_hl(0, name, hl)
+				end
+			end
+		end
+		transparent()
+		vim.api.nvim_create_autocmd("ColorScheme", { callback = transparent })
 	end,
 }
 
