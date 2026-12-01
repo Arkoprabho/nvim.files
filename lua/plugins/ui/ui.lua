@@ -34,9 +34,7 @@ local kanagawa = {
 				theme = { wave = {}, lotus = {}, dragon = {}, all = {} },
 			},
 			overrides = function()
-				return {
-					Normal = { bg = "NONE" },
-				}
+				return {}
 			end,
 			theme = "dragon",
 			background = {
